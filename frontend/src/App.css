@@ -564,4 +564,6 @@ h3 {
 .btn-danger {
   border-color: #fecaca;
   color: #dc2626;
+}textarea {
+  resize: none;
 }

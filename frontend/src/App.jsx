@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import api from './api';
+import WelcomeOverlay from './WelcomeOverlay';
 import './App.css';
 
 const CATEGORIAS = ['General', 'Trabajo', 'Estudio', 'Personal'];
@@ -77,6 +78,7 @@ function App() {
     return guardado ? JSON.parse(guardado) : null;
   });
 
+  const [showWelcome, setShowWelcome] = useState(false);
   const [modoRegistro, setModoRegistro] = useState(false);
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
@@ -127,6 +129,7 @@ function App() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('usuario', JSON.stringify(data.usuario));
       setUsuario(data.usuario);
+      setShowWelcome(true);
       setNombre('');
       setEmail('');
       setPassword('');
@@ -281,6 +284,7 @@ function App() {
   return (
     <>
       <FondoAnimado />
+      {showWelcome && <WelcomeOverlay nombre={usuario?.nombre} onDone={() => setShowWelcome(false)} />}
       <div key="dashboard" className="app-container screen-enter">
         <header className="topbar">
           <div>
